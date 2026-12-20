@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Bus Traffic Fever! — a glossy 3D jam-busting bus puzzle. Match buses to passengers, chain combos and play 30 campaign levels, Daily Rush and Endless mode." />
+    <meta name="description" content="Bus Traffic Fever! — a glossy 3D jam-busting bus puzzle. Match buses to passengers, chain combos and play 200 campaign levels, Daily Rush and Endless mode." />
     <meta name="theme-color" content="#c8cde5" />
     <meta name="color-scheme" content="light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -46,8 +46,8 @@
     <!-- IOS_STARTUP_IMAGES_END -->
     <title>Bus Traffic Fever! — Jam-Busting 3D Bus Puzzle</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='11' fill='%23ffd426' stroke='%230d315d' stroke-width='4'/%3E%3Crect x='14' y='21' width='16' height='12' rx='4' fill='%23232c3d'/%3E%3Crect x='34' y='21' width='16' height='12' rx='4' fill='%23232c3d'/%3E%3Ccircle cx='19' cy='51' r='6' fill='%23232c3d'/%3E%3Ccircle cx='45' cy='51' r='6' fill='%23232c3d'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-CImtUVUM.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BnXbxced.css">
+    <script type="module" crossorigin src="./assets/index-BWB0ibja.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BS9nC_DM.css">
   </head>
   <body>
     <!-- SVG icon sprite -->
@@ -187,6 +187,7 @@
       <main class="playfield" id="playfield">
         <div id="stage">
           <canvas id="game-canvas" aria-label="Bus Traffic Fever game board"></canvas>
+          <div id="hazards" aria-hidden="true"></div>
           <div id="express-marks" aria-hidden="true"></div>
           <div id="guide" hidden aria-hidden="true">
             <svg viewBox="0 0 46 52"><path d="M16 45C9 38 3 28 3 25c0-3 3-5 6-3l6 5V7c0-6 8-6 8 0v12c0-5 7-5 7 0v2c0-5 7-4 7 1v2c1-4 7-3 7 2v8l-5 12-1 4H18z" stroke-linejoin="round" fill="white" stroke="#1b3660" stroke-width="3"/><path d="M21 45h15" stroke="#8bd8ff" stroke-width="4" stroke-linecap="round"/></svg>
@@ -213,6 +214,7 @@
           <button class="chip hint-chip" id="btn-hint" title="Suggest a move (H)" aria-label="Hint">
             <svg viewBox="0 0 24 24" fill="#ffda38" stroke="#a46702" stroke-width="1.7" stroke-linecap="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z"/><path d="M9 20h6m-5 2h4M9 8q0-3 3-3" fill="none"/></svg>Hint
           </button>
+          <button class="chip" id="btn-goal" aria-label="Three-star requirements"><svg class="ico"><use href="#ic-star"/></svg><b id="goal-meter"></b></button>
           <button class="chip icon-chip" id="btn-sound" title="Sound (M)" aria-label="Toggle sound"><svg class="ico"><use id="ic-sound-use" href="#ic-sound" /></svg></button>
           <button class="chip icon-chip" id="btn-help" title="How to play" aria-label="How to play"><svg class="ico"><use href="#ic-help" /></svg></button>
         </div>
@@ -243,7 +245,7 @@
               <span class="power-art" aria-hidden="true"></span>
               <span class="bubble-count" id="cnt-shuffle">0</span>
             </button>
-            <button class="bubble b-shop" id="btn-levels" title="Shop &amp; levels (L) — 30 stages + Endless" aria-label="Shop and levels">
+            <button class="bubble b-shop" id="btn-levels" title="Shop &amp; levels (L) — 200 stages + Endless" aria-label="Shop and levels">
               <span class="power-art" aria-hidden="true"></span>
             </button>
           </div>
