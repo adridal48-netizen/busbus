@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="Bus Traffic Fever! — a glossy 3D jam-busting bus puzzle. Dispatch buses, board colour-matched passengers, beat 30 handcrafted levels and Endless mode." />
+    <meta name="description" content="Bus Traffic Fever! — a glossy 3D jam-busting bus puzzle. Match buses to passengers, chain combos and play 30 campaign levels, Daily Rush and Endless mode." />
     <meta name="theme-color" content="#c8cde5" />
     <meta name="color-scheme" content="light" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -46,8 +46,8 @@
     <!-- IOS_STARTUP_IMAGES_END -->
     <title>Bus Traffic Fever! — Jam-Busting 3D Bus Puzzle</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='14' width='52' height='36' rx='11' fill='%23ffd426' stroke='%230d315d' stroke-width='4'/%3E%3Crect x='14' y='21' width='16' height='12' rx='4' fill='%23232c3d'/%3E%3Crect x='34' y='21' width='16' height='12' rx='4' fill='%23232c3d'/%3E%3Ccircle cx='19' cy='51' r='6' fill='%23232c3d'/%3E%3Ccircle cx='45' cy='51' r='6' fill='%23232c3d'/%3E%3C/svg%3E" />
-    <script type="module" crossorigin src="./assets/index-BsLaCHdD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BCUaB77H.css">
+    <script type="module" crossorigin src="./assets/index-CImtUVUM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BnXbxced.css">
   </head>
   <body>
     <!-- SVG icon sprite -->
@@ -160,55 +160,37 @@
     </svg>
 
     <div class="bg-decor" aria-hidden="true">
-      <span class="bg-glow"></span>
-      <span class="bg-dots"></span>
+
     </div>
 
     <div id="app">
       <!-- ================= LEFT GUTTER (desktop ambience) ================= -->
       <aside class="gutter gutter-left">
-        <div class="brand">
-          <span class="brand-ic"><svg viewBox="0 0 24 24"><use href="#ic-bus" /></svg></span>
-          <span class="brand-words"><b>BUS</b> <i>TRAFFIC</i> <em>FEVER!</em></span>
+        <div class="game-logo" aria-label="Bus Traffic Fever!">
+          <div><b>BUS</b> TRAFFIC</div>
+          <strong>FEVER!</strong>
         </div>
-        <div class="g-card g-level">
-          <div class="eyebrow">
-            <span>LEVEL <span id="hud-level2">01</span> · <span id="hud-modebadge" class="mini-badge">CAMPAIGN</span></span><span id="hud-diff" class="diff-tag">RING</span>
-          </div>
+        <section class="ticket level-ticket">
+          <div class="ticket-header"><span id="route-name">LEVEL <span id="hud-level2">01</span></span><span id="hud-diff"></span></div>
           <h1 id="hud-title">Heartbeat Hub</h1>
-          <p class="sub" id="hud-subtitle">Radial ring · Heart-loop crowd</p>
-          <div class="progress-row">
-            <div class="progress"><i id="hud-progress"></i></div>
-            <span id="hud-passengers">0 / 0</span>
+          <div class="route-label"><span>Passengers</span><strong id="hud-passengers"></strong></div>
+          <div class="route-progress"><i id="hud-progress"></i></div>
+          <div class="route-stats">
+            <div><svg><use href="#ic-bus"/></svg><b id="hud-buses"></b><span>Buses left</span></div>
+            <div><svg><use href="#ic-grid"/></svg><b id="hud-bays"></b><span>Bays used</span></div>
+            <div><svg><use href="#ic-coin"/></svg><b id="hud-reward"></b><span>Reward</span></div>
           </div>
-          <div class="stats3">
-            <div><span>BUSES LEFT</span><b id="hud-buses">0</b></div>
-            <div><span>BAYS USED</span><b id="hud-bays">0 / 4</b></div>
-            <div><span>REWARD</span><b id="hud-reward">+0</b></div>
-          </div>
-          <div class="stage-tag" id="hud-tag">RADIAL RING</div>
-        </div>
-        <div class="g-card g-howto">
-          <div class="eyebrow"><span>HOW TO PLAY</span></div>
-          <ol class="steps">
-            <li><span class="n">1</span><div><b>Clear the road</b><p>Tap a bus whose path out is free. Blocked buses just bump!</p></div></li>
-            <li><span class="n">2</span><div><b>Match the colour</b><p>Dock a bus at a bay — passengers of its colour hop aboard.</p></div></li>
-            <li><span class="n">3</span><div><b>Fill &amp; fly</b><p>Full buses leave and free the bay. Empty the plaza to win!</p></div></li>
-          </ol>
-          <div class="keys">
-            <span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> Boosters</span>
-            <span><kbd>Space</kbd> 2× speed</span>
-            <span><kbd>R</kbd> Restart</span>
-            <span><kbd>M</kbd> Mute</span>
-            <span><kbd>L</kbd> Levels</span>
-          </div>
-        </div>
+        </section>
       </aside>
 
       <!-- ============================ PLAYFIELD ============================ -->
       <main class="playfield" id="playfield">
         <div id="stage">
           <canvas id="game-canvas" aria-label="Bus Traffic Fever game board"></canvas>
+          <div id="express-marks" aria-hidden="true"></div>
+          <div id="guide" hidden aria-hidden="true">
+            <svg viewBox="0 0 46 52"><path d="M16 45C9 38 3 28 3 25c0-3 3-5 6-3l6 5V7c0-6 8-6 8 0v12c0-5 7-5 7 0v2c0-5 7-4 7 1v2c1-4 7-3 7 2v8l-5 12-1 4H18z" stroke-linejoin="round" fill="white" stroke="#1b3660" stroke-width="3"/><path d="M21 45h15" stroke="#8bd8ff" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
         </div>
 
         <!-- floating top HUD (mirrors the mobile game: two blue round buttons + LEVEL title) -->
@@ -217,7 +199,9 @@
             <svg viewBox="0 0 24 24"><use href="#ic-replay" /></svg>
           </button>
           <div class="hud-level">
-            <div class="hud-level-line"><span class="hl-word">LEVEL</span> <b id="hud-level">01</b><span class="hl-of" id="hud-level-of">/ 30</span></div>
+            <div class="hud-level-line"><span class="hl-word" id="level-word">LEVEL</span> <b id="hud-level">01</b></div>
+            <div id="boarding" aria-live="polite"></div>
+            <div id="combo-meter" hidden><span id="combo-text"></span><i></i></div>
           </div>
           <button class="round-btn blue" id="btn-pause" title="Pause — level select (Esc / L)" aria-label="Pause menu">
             <svg viewBox="0 0 24 24"><use href="#ic-pause" /></svg>
@@ -226,6 +210,9 @@
         <div class="hud-info-row">
           <div class="chip coin-chip" title="Coins"><svg class="ico"><use href="#ic-coin" /></svg><b id="hud-coins">0</b></div>
           <button class="chip speed-chip" id="btn-speed" title="Toggle 2× speed (Space)"><svg class="ico"><use href="#ic-bolt" /></svg><span id="hud-speed">1×</span></button>
+          <button class="chip hint-chip" id="btn-hint" title="Suggest a move (H)" aria-label="Hint">
+            <svg viewBox="0 0 24 24" fill="#ffda38" stroke="#a46702" stroke-width="1.7" stroke-linecap="round"><path d="M9 17c0-4-4-4-4-9a7 7 0 0 1 14 0c0 5-4 5-4 9Z"/><path d="M9 20h6m-5 2h4M9 8q0-3 3-3" fill="none"/></svg>Hint
+          </button>
           <button class="chip icon-chip" id="btn-sound" title="Sound (M)" aria-label="Toggle sound"><svg class="ico"><use id="ic-sound-use" href="#ic-sound" /></svg></button>
           <button class="chip icon-chip" id="btn-help" title="How to play" aria-label="How to play"><svg class="ico"><use href="#ic-help" /></svg></button>
         </div>
@@ -235,96 +222,55 @@
 
         <div class="vip-banner" id="vip-banner" hidden>
           <svg class="ico"><use href="#ic-crown" /></svg>
-          <span><b>VIP AIRLIFT</b> — pick ANY bus! <small>right-click / Esc to cancel</small></span>
+          <span><b>VIP AIRLIFT</b> · Pick any bus <small>Tap VIP again to cancel</small></span>
         </div>
-        <div class="level-banner" id="level-banner" hidden>
-          <div class="lb-kicker" id="lb-kicker">LEVEL 01</div>
-          <div class="lb-title" id="lb-title">Heartbeat Hub</div>
-          <div class="lb-sub" id="lb-sub">Radial ring · heart-loop crowd</div>
-        </div>
+        <div id="guide-label" hidden></div>
+        <div id="combo-pop" hidden></div>
         <div class="toast-layer" id="toast-layer" aria-live="polite"></div>
 
         <!-- bottom floating bubble boosters -->
         <div class="hud-bottom">
           <div class="bubbles">
             <button class="bubble b-vip" id="btn-vip" title="VIP Airlift (1) — fly any bus straight to the gold bay" aria-label="VIP Airlift">
-              <span class="bubble-inner">
-                <svg class="bubble-svg" viewBox="0 0 64 64" aria-hidden="true">
-                  <path d="M12 40l-5 5 5 5M7 45h12" fill="none" stroke="#c3e9ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M52 40l5 5-5 5M57 45H45" fill="none" stroke="#c3e9ff" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round" />
-                  <rect x="15" y="22" width="34" height="16" rx="7" fill="#ff4fa5" />
-                  <path d="M20 23c2.2-6.6 5.6-9 12-9s9.8 2.4 12 9z" fill="#ff77b9" />
-                  <rect x="23.5" y="18.4" width="8.4" height="5.2" rx="2.2" fill="#c9f1ff" />
-                  <rect x="33.6" y="18.4" width="8.4" height="5.2" rx="2.2" fill="#c9f1ff" />
-                  <circle cx="23.5" cy="37.4" r="4.3" fill="#2a3154" /><circle cx="23.5" cy="37.4" r="1.9" fill="#e3ebff" />
-                  <circle cx="40.5" cy="37.4" r="4.3" fill="#2a3154" /><circle cx="40.5" cy="37.4" r="1.9" fill="#e3ebff" />
-                  <rect x="15" y="42" width="34" height="15" rx="6.4" fill="#ffcf37" stroke="#fff2a0" stroke-width="2.2" />
-                  <text x="32" y="53.7" text-anchor="middle" font-family="'Baloo 2', Arial, sans-serif" font-weight="800" font-size="12" fill="#875600">VIP</text>
-                </svg>
-              </span>
+              <span class="power-art" aria-hidden="true"></span>
               <span class="bubble-count" id="cnt-vip">0</span>
             </button>
             <button class="bubble b-sort" id="btn-sort" title="Sort Queue (2) — bring passengers matching your docked buses to the front" aria-label="Sort Queue">
-              <span class="bubble-inner">
-                <svg class="bubble-svg" viewBox="0 0 64 64" aria-hidden="true">
-                  <rect x="11" y="41" width="22" height="9.5" rx="4.7" fill="#ffd426" />
-                  <rect x="11" y="28.5" width="31" height="9.5" rx="4.7" fill="#ff9d36" />
-                  <rect x="11" y="16" width="24" height="9.5" rx="4.7" fill="#ffffff" />
-                  <path d="M48 43V19m0 0l-6.5 6.5M48 19l6.5 6.5" fill="none" stroke="#bdf4ff" stroke-width="5.4" stroke-linejoin="round" stroke-linecap="round" />
-                </svg>
-              </span>
+              <span class="power-art" aria-hidden="true"></span>
               <span class="bubble-count" id="cnt-sort">0</span>
             </button>
             <button class="bubble b-shuffle" id="btn-shuffle" title="Shuffle Colours (3) — recolour waiting buses safely" aria-label="Shuffle Colours">
-              <span class="bubble-inner">
-                <svg class="bubble-svg" viewBox="0 0 64 64" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M49 25a20 20 0 00-35.5-2.5" stroke="#ffd45b" stroke-width="8" />
-                  <path d="M13.5 11.5v13.6h13.6" stroke="#ffb42a" stroke-width="8" />
-                  <path d="M15 39a20 20 0 0035.5 2.5" stroke="#63f0ff" stroke-width="8" />
-                  <path d="M50.5 52.5V38.9H36.9" stroke="#2ad4ff" stroke-width="8" />
-                </svg>
-              </span>
+              <span class="power-art" aria-hidden="true"></span>
               <span class="bubble-count" id="cnt-shuffle">0</span>
             </button>
             <button class="bubble b-shop" id="btn-levels" title="Shop &amp; levels (L) — 30 stages + Endless" aria-label="Shop and levels">
-              <span class="bubble-inner">
-                <svg class="bubble-svg" viewBox="0 0 64 64" aria-hidden="true">
-                  <rect x="15" y="27" width="34" height="27" rx="4" fill="#e9f4ff" />
-                  <rect x="18.5" y="33" width="12" height="10" rx="2.4" fill="#8adcff" />
-                  <rect x="35" y="36" width="10" height="18" rx="2.4" fill="#49a6ff" />
-                  <path d="M11 27l4.4-15h33.2L53 27z" fill="#ff3e4d" />
-                  <path d="M11 27h7.2l1.6 7.6h-7.2zM25.4 27h7.2l.8 7.6h-7.2zM39.2 27H53l-2 7.6h-10.4z" fill="#fff7f3" />
-                </svg>
-              </span>
+              <span class="power-art" aria-hidden="true"></span>
             </button>
           </div>
           <div class="bubble-labels" aria-hidden="true">
-            <span>VIP Airlift</span><span>Sort</span><span>Shuffle</span><span>Shop &amp; Levels</span>
+            <span>VIP Airlift</span><span>Sort</span><span>Shuffle</span><span>Shop</span>
           </div>
         </div>
       </main>
 
       <!-- ================= RIGHT GUTTER (desktop ambience) ================= -->
       <aside class="gutter gutter-right">
-        <div class="g-card g-next">
-          <div class="eyebrow"><span>NEXT ON THE LOOP</span><span class="live-dot"></span></div>
-          <p class="hint">The front colour is boarding — send a matching bus!</p>
-          <div class="front-now" id="hud-frontnow"></div>
-          <div class="next-blocks" id="hud-nextup"></div>
-        </div>
-        <div class="g-card g-tip">
-          <div class="eyebrow"><span>PRO TIP</span><span class="eyebrow-ico">★</span></div>
-          <p id="hud-tip">Look at the queue front first, then find the bus that can leave right now.</p>
-        </div>
-        <div class="g-card g-feat">
-          <div class="eyebrow">STAGE FEATURES</div>
-          <ul id="hud-features" class="feat-list"></ul>
-        </div>
+        <section class="ticket queue-ticket">
+          <div class="ticket-header"><svg><use href="#ic-sort"/></svg> Boarding now</div>
+          <div id="hud-frontnow"></div>
+          <div class="queue-label">NEXT IN LINE</div>
+          <div id="hud-nextup"></div>
+        </section>
+        <button id="btn-daily" class="daily-cta">
+          <svg class="daily-gift"><use href="#ic-gift"/></svg>
+          <span><b>Daily Rush</b><small id="daily-prize"></small></span>
+          <svg class="daily-go"><use href="#ic-arrow"/></svg>
+        </button>
       </aside>
 
       <div id="tooltip" class="tooltip" hidden></div>
       <div id="modal-root" class="modal-root" hidden></div>
     </div>
-
+
   </body>
 </html>
